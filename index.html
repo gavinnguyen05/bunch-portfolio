@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bunch, COGS 123 Group 15</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --bg: #17151F;
+  --surface: #262238;
+  --text: #F4F2FA;
+  --muted: #A6A1BD;
+  --border: #39344F;
+  --lime: #DDF27C;
+  --violet: #6C5CE7;
+  --coral: #F2A488;
+  --radius: 16px;
+  --text-w: 860px; /* line length for paragraphs */
+  --sidebar-w: 220px;
+
+  /* Spacing scale used for every section */
+  --space-section: 128px; /* between sections */
+  --space-sub: 72px;      /* before a subheading */
+  --space-block: 48px;    /* between blocks: text, images, tables, quotes */
+  --space-heading: 24px;  /* heading to its content */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: var(--lime);
+  color: #17151F;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 70% -10%, rgba(108, 92, 231, 0.16), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Sidebar */
+body > nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-w);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 40px 0 40px 56px;
+  z-index: 2;
+  overflow-y: auto;
+}
+
+.cs-section-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cs-section-nav a {
+  font-size: 13px;
+  line-height: 1.4;
+  text-decoration: none;
+  color: var(--muted);
+  transition: color 0.15s;
+}
+
+.cs-section-nav a:hover {
+  color: var(--text);
+}
+
+.cs-section-nav a[aria-current] {
+  color: var(--lime);
+  font-weight: 600;
+}
+
+main, footer {
+  margin-left: var(--sidebar-w);
+  margin-right: 120px;
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 0 48px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.footer-name {
+  font-family: var(--font);
+  font-size: clamp(36px, 6vw, 52px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.footer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* Page */
+.cs-main {
+  padding: 56px 0 64px 64px;
+}
+
+.cs-title {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: clamp(36px, 4.6vw, 56px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  max-width: 700px;
+}
+
+.cs-subhead {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 600px;
+  margin-top: 18px;
+}
+
+.cs-meta {
+  margin-top: var(--space-block);
+}
+
+.cs-meta-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.cs-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+}
+
+.cs-meta-value {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.cs-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.cs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.cs-btn:hover {
+  border-color: var(--muted);
+}
+
+.cs-btn.primary {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #17151F;
+}
+
+.cs-btn.primary:hover {
+  background: #E8F8A0;
+}
+
+
+/* Vertical rhythm: every section uses the same spacing */
+.cs-section,
+.cs-section > .cs-block {
+  margin-top: var(--space-section);
+}
+
+:is(.cs-section, .cs-block) > * + * {
+  margin-top: var(--space-block);
+}
+
+:is(.cs-section, .cs-block) > .cs-subheading {
+  margin-top: var(--space-sub);
+}
+
+:is(.cs-section, .cs-block) > :is(.cs-headline, .cs-subheading) + * {
+  margin-top: var(--space-heading);
+}
+
+.cs-headline {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+.cs-subheading {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: clamp(21px, 2.2vw, 26px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.cs-body p {
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: var(--text-w);
+  margin-bottom: 16px;
+}
+
+.cs-body p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* Images and placeholders */
+.cs-figure img,
+.cs-figure video {
+  border-radius: var(--radius);
+}
+
+.cs-figure img,
+.cs-figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cs-caption {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.cs-hero {
+  margin-top: var(--space-block);
+}
+
+/* Rows of phone screenshots */
+.cs-screens {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.cs-figure .cs-screens img {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 200px;
+}
+
+/* Charts and other images that read better below full width */
+.cs-figure.narrow img {
+  max-width: 600px;
+}
+
+/* Three photos cropped to one height */
+.cs-img-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.cs-figure .cs-img-grid img {
+  height: 220px;
+  object-fit: cover;
+}
+
+/* Side-by-side screenshots cropped to a shared shape */
+.cs-figure.crop img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Images that should keep their shape inside a column */
+.cs-figure.fit img {
+  max-height: 340px;
+  object-fit: contain;
+  object-position: left top;
+}
+
+/* Text link */
+.cs-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2px;
+  transition: border-color 0.15s;
+}
+
+.cs-text-link {
+  color: var(--lime);
+  border-color: rgba(221, 242, 124, 0.35);
+}
+
+.cs-text-link:hover {
+  border-color: var(--lime);
+}
+
+/* Statistics */
+.cs-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px 32px;
+}
+
+.cs-stat-value {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: clamp(36px, 3.6vw, 48px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--lime);
+  margin-bottom: 14px;
+}
+
+.cs-stat-text {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* Participant quotes */
+.cs-quote {
+  max-width: 720px;
+  border-left: 2px solid var(--violet);
+  padding-left: 20px;
+}
+
+.cs-quote p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.cs-quote.lg p {
+  font-size: 21px;
+  line-height: 1.5;
+}
+
+.cs-quote cite {
+  display: block;
+  font-style: normal;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.cs-quote + .cs-quote {
+  margin-top: 20px;
+}
+
+/* Columns */
+.cs-columns {
+  display: grid;
+  gap: 40px;
+}
+
+.cs-columns.cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.cs-columns.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.cs-columns.cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.cs-columns .cs-figure {
+  margin-bottom: 16px;
+}
+
+.cs-col-heading {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.cs-col-text {
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* Two column table */
+.cs-table {
+  width: 100%;
+  max-width: var(--text-w);
+  border-collapse: collapse;
+}
+
+.cs-table th,
+.cs-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 16px 24px 16px 0;
+  border-bottom: 1px solid var(--border);
+  width: 50%;
+}
+
+.cs-table th {
+  font-weight: normal;
+  font-size: 12px;
+  color: var(--muted);
+  padding-top: 0;
+}
+
+.cs-table td {
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.cs-table td + td {
+  color: var(--muted);
+}
+
+/* Findings: heading on the left, explanation and quotes on the right */
+.cs-themes {
+  max-width: 1000px;
+  border-top: 1px solid var(--border);
+}
+
+.cs-theme {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 32px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cs-theme h4 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.cs-theme > div > p {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.cs-theme .cs-quote {
+  margin-top: 20px;
+}
+
+.cs-theme .cs-quote + .cs-quote {
+  margin-top: 16px;
+}
+
+/* Team objectives */
+.cs-objective {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--lime);
+  margin-top: 12px;
+}
+
+/* Bulleted list */
+.cs-bullets {
+  max-width: var(--text-w);
+  padding-left: 20px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.cs-bullets li + li {
+  margin-top: 6px;
+}
+
+.cs-bullets li::marker {
+  color: var(--lime);
+}
+
+/* Lists */
+.cs-plain-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cs-plain-list a {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2px;
+  transition: border-color 0.15s;
+}
+
+.cs-plain-list a {
+  color: var(--lime);
+  border-color: rgba(221, 242, 124, 0.35);
+}
+
+.cs-plain-list a:hover {
+  border-color: var(--lime);
+}
+
+.cs-refs {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: var(--text-w);
+}
+
+.cs-refs li {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.cs-refs a {
+  display: inline-block;
+  font-family: var(--font);
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  margin-top: 2px;
+  word-break: break-all;
+  transition: color 0.15s;
+}
+
+.cs-refs a:hover {
+  color: var(--lime);
+}
+
+.cs-team-meta {
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* Responsive */
+@media (max-width: 1280px) {
+  main, footer {
+    margin-right: 64px;
+  }
+}
+
+.cs-inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 1000px) {
+  .cs-stats,
+  .cs-columns.cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  body > nav {
+    display: none;
+  }
+
+  main, footer {
+    margin-left: 24px;
+    margin-right: 24px;
+  }
+
+  .cs-main {
+    padding: 32px 0 48px 0;
+  }
+
+  .cs-columns.cols-2,
+  .cs-columns.cols-3 {
+    grid-template-columns: 1fr;
+  }
+
+  :root {
+    --space-section: 88px;
+    --space-sub: 56px;
+    --space-block: 40px;
+  }
+
+
+  .cs-img-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-screens {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .cs-figure .cs-screens img {
+    flex: 1 1 calc(50% - 6px);
+    max-width: calc(50% - 6px);
+  }
+
+  .cs-theme {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 28px 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .cs-body p,
+  .cs-theme > div > p,
+  .cs-bullets,
+  .cs-team-meta {
+    font-size: 16px;
+  }
+
+  .cs-quote.lg p {
+    font-size: 19px;
+  }
+
+  .cs-table th,
+  .cs-table td {
+    font-size: 15px;
+    padding-right: 16px;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .footer-meta {
+    text-align: left;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<nav aria-label="Case study sections">
+  <div class="cs-section-nav" id="sectionNav">
+    <a href="#overview">Overview</a>
+    <a href="#research">Research</a>
+    <a href="#iteration">Iteration</a>
+    <a href="#final-prototype">Final Prototype</a>
+    <a href="#user-testing">User Testing</a>
+    <a href="#reflection">Reflection</a>
+    <a href="#team">Team</a>
+  </div>
+</nav>
+
+<main class="cs-main">
+
+  <h1 class="cs-title">Bunch</h1>
+  <p class="cs-subhead">A social nutrition app that brings the accountability and competition of working out with friends into everyday eating.</p>
+
+  <div class="cs-meta">
+    <div class="cs-meta-label">Team 15</div>
+    <div class="cs-meta-value cs-names">
+      <span>Gavin Nguyen</span>
+      <span>Joshua Narciso</span>
+      <span>Sam Lee</span>
+      <span>Ethan Bautista</span>
+    </div>
+  </div>
+
+  <div class="cs-links">
+    <a href="#" data-link="finalPrototype" target="_blank" rel="noopener" class="cs-btn primary">View prototype &nearr;</a>
+    <a href="#" data-link="facilitatorPrototype" target="_blank" rel="noopener" class="cs-btn">Facilitator view &nearr;</a>
+    <a href="#" data-link="finalPresentation" target="_blank" rel="noopener" class="cs-btn">Final presentation &nearr;</a>
+    <a href="#" data-link="recordedPresentation" target="_blank" rel="noopener" class="cs-btn">Recorded presentation &nearr;</a>
+  </div>
+
+  <figure class="cs-figure cs-hero">
+    <img src="images/bunch/hero.webp" alt="Bunch home, meal logging, chat, and leaderboard screens" width="2000" height="1125">
+  </figure>
+
+  <!-- OVERVIEW -->
+  <section class="cs-section" id="overview">
+    <h2 class="cs-headline">Overview</h2>
+    <div class="cs-body">
+      <p>Working out with friends often creates a natural sense of accountability, motivation, and friendly competition. That dynamic becomes harder to maintain when friends eat separately.</p>
+      <p>We wanted to explore whether nutrition tracking could benefit from the same social experience. Bunch connects personal nutrition goals to a shared group outcome, giving friends a reason to participate in each other's progress.</p>
+    </div>
+
+    <figure class="cs-figure">
+      <div class="cs-img-grid">
+        <img src="images/bunch/gym-friends.webp" alt="Friends resting together at the gym" width="567" height="360" loading="lazy">
+        <img src="images/bunch/meal-photo.webp" alt="Photographing a meal at home" width="1000" height="1250" loading="lazy">
+        <img src="images/bunch/facetime-meal.webp" alt="Sharing a meal over a video call" width="686" height="906" loading="lazy">
+      </div>
+    </figure>
+  </section>
+
+  <!-- RESEARCH -->
+  <section class="cs-section" id="research">
+    <h2 class="cs-headline">Research</h2>
+    <div class="cs-body">
+      <p>We surveyed 23 college students to understand their nutrition habits, attitudes toward accountability, and comfort with sharing personal information.</p>
+    </div>
+
+    <div class="cs-stats">
+      <div>
+        <div class="cs-stat-value">91%</div>
+        <div class="cs-stat-text">prefer sharing nutrition progress with close friends.</div>
+      </div>
+      <div>
+        <div class="cs-stat-value">82%</div>
+        <div class="cs-stat-text">want to see other users' meal photos.</div>
+      </div>
+      <div>
+        <div class="cs-stat-value">59%</div>
+        <div class="cs-stat-text">prefer accountability through viewing others' activity.</div>
+      </div>
+      <div>
+        <div class="cs-stat-value">59%</div>
+        <div class="cs-stat-text">consider privacy and sharing controls very or extremely important.</div>
+      </div>
+    </div>
+
+    <div class="cs-body">
+      <p>Our research suggested that people were interested in social accountability, but primarily within existing relationships. Participants were also more comfortable sharing meal photos and progress than sensitive nutritional information.</p>
+      <p>This shaped three early decisions: prioritize close friends, allow selective sharing, and make food photography central to the experience.</p>
+    </div>
+
+    <blockquote class="cs-quote lg">
+      <p>I am not comfortable sharing my weight, calories, or how much I spend on food.</p>
+      <cite>Survey respondent</cite>
+    </blockquote>
+
+    <div class="cs-body">
+      <p>We also looked at Cheffup and InstaCal, two existing platforms that combine food tracking with social sharing. We wanted to explore how these interactions could extend beyond posts, comments, and reactions.</p>
+    </div>
+
+    <div class="cs-columns cols-2">
+      <div>
+        <figure class="cs-figure crop"><img src="images/bunch/cheffup.webp" alt="Cheffup App Store listing" width="1400" height="1081" loading="lazy"></figure>
+        <div class="cs-col-heading">Cheffup</div>
+        <div class="cs-col-text">Photo-first food sharing that encourages spontaneous posts and streaks.</div>
+      </div>
+      <div>
+        <figure class="cs-figure crop"><img src="images/bunch/instacal.webp" alt="InstaCal website" width="1400" height="906" loading="lazy"></figure>
+        <div class="cs-col-heading">InstaCal</div>
+        <div class="cs-col-text">A social feed for food and fitness built around nutrition tracking.</div>
+      </div>
+    </div>
+
+    <h3 class="cs-subheading">Literature review</h3>
+    <div class="cs-body">
+      <p>Kim et al. (2024) explored how BeReal's design encourages authentic self-presentation. This informed our interest in everyday meal sharing rather than carefully curated nutrition posts.</p>
+      <p>Chung et al. (2017) examined how sharing food-tracking experiences can provide social motivation and support. Lukoff et al. (2018) also demonstrated the potential for food journaling to facilitate practical support.</p>
+      <p>Together, these studies informed our approach to nutrition tracking as a shared social experience.</p>
+    </div>
+  </section>
+
+  <!-- ITERATION -->
+  <section class="cs-section" id="iteration">
+    <h2 class="cs-headline">From Nori to Bunch</h2>
+    <div class="cs-body">
+      <p>Our initial concept, Nori, combined AI-assisted nutrition tracking with meal sharing. Although users could post and comment on meals, their progress remained independent of one another.</p>
+      <p>Our TA challenged whether this constituted a meaningful social computing experience.</p>
+      <p>We responded by introducing interdependence. In Bunch, individual progress contributes to a collective score, making each person's participation relevant to the rest of their group.</p>
+    </div>
+
+    <div class="cs-columns cols-2">
+      <div>
+        <div class="cs-col-heading">Nori</div>
+        <figure class="cs-figure fit"><img src="images/bunch/nori-wireframes.webp" alt="Original Nori wireframes" width="1320" height="722" loading="lazy"></figure>
+        <div class="cs-col-text">Individual tracking, meal sharing, and personal goals.</div>
+      </div>
+      <div>
+        <div class="cs-col-heading">Bunch</div>
+        <figure class="cs-figure">
+          <div class="cs-screens">
+            <img src="images/bunch/bunch-wire-home.webp" alt="Bunch wireframe: home with bunch progress" width="560" height="881" loading="lazy">
+            <img src="images/bunch/bunch-wire-log-meal.webp" alt="Bunch wireframe: logging a meal" width="560" height="1143" loading="lazy">
+            <img src="images/bunch/bunch-wire-leaderboard.webp" alt="Bunch wireframe: bunch leaderboard" width="560" height="1059" loading="lazy">
+          </div>
+        </figure>
+        <div class="cs-col-text">Shared accountability, group competition, and collective progression.</div>
+      </div>
+    </div>
+
+    <div class="cs-block">
+      <h2 class="cs-headline">First prototyping session</h2>
+      <div class="cs-body">
+        <p>Our first evaluation tested whether shared nutrition goals and group rewards could make nutrition tracking feel more collaborative. Participants joined a bunch, logged meals, explored the interface, and interacted with their teammates.</p>
+        <p>The feedback suggested that the experience still lacked meaningful competition. Participants also raised questions about dishonest submissions, inactive members, and whether groups would continue using the app over time.</p>
+      </div>
+
+      <table class="cs-table">
+        <thead>
+          <tr>
+            <th scope="col">Challenge</th>
+            <th scope="col">Design response</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Limited competition</td><td>Global leaderboard and rankings</td></tr>
+          <tr><td>Dishonest macro reporting</td><td>Suspicious submission verification</td></tr>
+          <tr><td>Repeated meal photos</td><td>Duplicate detection</td></tr>
+          <tr><td>Inactive members</td><td>Flexible competitive participation</td></tr>
+          <tr><td>Long-term engagement</td><td>Weekly competitions, rewards, and progression</td></tr>
+        </tbody>
+      </table>
+
+      <div class="cs-body">
+        <p>These questions changed how we approached the prototype. Instead of assuming that everyone would participate consistently and honestly, we began designing for different incentives, participation levels, and social behaviors.</p>
+      </div>
+
+
+      <a href="#" data-link="firstPrototype" target="_blank" rel="noopener" class="cs-text-link">View first prototype &nearr;</a>
+    </div>
+  </section>
+
+  <!-- FINAL PROTOTYPE -->
+  <section class="cs-section" id="final-prototype">
+    <h2 class="cs-headline">Final prototype</h2>
+    <div class="cs-body">
+      <p>The final prototype responded to the questions from our first session. Our second session tested some of these ideas, but not all of them.</p>
+    </div>
+
+    <h3 class="cs-subheading">Meal logging</h3>
+    <div class="cs-body">
+      <p>Users photograph meals, review AI-assisted nutritional estimates, and decide whether to share their meals or log them privately.</p>
+    </div>
+    <figure class="cs-figure">
+      <div class="cs-screens">
+        <img src="images/bunch/log-meal.webp" alt="Choosing a preset meal or photographing one" width="560" height="1130" loading="lazy">
+        <img src="images/bunch/meal-details.webp" alt="Reviewing macros and sharing settings" width="560" height="1071" loading="lazy">
+      </div>
+    </figure>
+
+    <h3 class="cs-subheading">Shared progression</h3>
+    <div class="cs-body">
+      <p>Personal weekly nutrition goals are normalized into percentages, capped at 100%, and averaged to determine the bunch's collective progress. This accommodates different nutrition goals within the same group.</p>
+    </div>
+    <figure class="cs-figure">
+      <div class="cs-screens">
+        <img src="images/bunch/home.webp" alt="Home screen with weekly progress and bunch score" width="560" height="1130" loading="lazy">
+        <img src="images/bunch/profile.webp" alt="Profile with daily goal and bunch medal" width="560" height="919" loading="lazy">
+      </div>
+    </figure>
+
+    <h3 class="cs-subheading">Competition and social interaction</h3>
+    <div class="cs-body">
+      <p>Groups compete on a global leaderboard, while individual achievements, meal sharing, and chat provide opportunities for participation and recognition. Rewards such as grocery gift cards were simulated for the prototype.</p>
+    </div>
+    <figure class="cs-figure">
+      <div class="cs-screens">
+        <img src="images/bunch/leaderboard-global.webp" alt="Global leaderboard" width="560" height="1149" loading="lazy">
+        <img src="images/bunch/rewards.webp" alt="Bunch rank and rewards" width="560" height="1113" loading="lazy">
+        <img src="images/bunch/titles.webp" alt="Individual titles earned through quests" width="560" height="852" loading="lazy">
+        <img src="images/bunch/chat-bunch.webp" alt="Bunch chat with a shared meal" width="560" height="1077" loading="lazy">
+      </div>
+    </figure>
+
+    <h3 class="cs-subheading">Trust and fairness</h3>
+    <div class="cs-body">
+      <p>Suspicious submissions can be flagged for review, and flexible competitive rosters are intended to help groups continue when members become inactive.</p>
+    </div>
+    <figure class="cs-figure">
+      <div class="cs-screens">
+        <img src="images/bunch/meal-check.webp" alt="Warning when an entry looks off" width="560" height="1173" loading="lazy">
+        <img src="images/bunch/flagged-global.webp" alt="Bunch under review on the global leaderboard" width="560" height="1127" loading="lazy">
+      </div>
+    </figure>
+
+    <div class="cs-inline-links">
+      <a href="#" data-link="finalPrototype" target="_blank" rel="noopener" class="cs-text-link">View final prototype &nearr;</a>
+      <a href="#" data-link="facilitatorPrototype" target="_blank" rel="noopener" class="cs-text-link">Facilitator view &nearr;</a>
+    </div>
+  </section>
+
+  <!-- USER TESTING -->
+  <section class="cs-section" id="user-testing">
+    <h2 class="cs-headline">Second prototyping session</h2>
+    <div class="cs-body">
+      <p>Our first session raised questions about how Bunch would respond to different types of participation. Rather than testing individual features in isolation, we designed our second session around three different group dynamics.</p>
+      <p>Participants joined a synchronized multiplayer session and received randomized teams, nutrition goals, and private roles. A week of competition was simulated through two-minute days.</p>
+    </div>
+
+    <div class="cs-columns cols-3">
+      <div>
+        <div class="cs-col-heading">Team A</div>
+        <div class="cs-col-text">Honest and consistent participation, including varied meals.</div>
+        <div class="cs-objective">Explored social accountability</div>
+      </div>
+      <div>
+        <div class="cs-col-heading">Team B</div>
+        <div class="cs-col-text">Attempts to manipulate nutritional reporting or submit repeated photos.</div>
+        <div class="cs-objective">Explored trust and competitive integrity</div>
+      </div>
+      <div>
+        <div class="cs-col-heading">Team C</div>
+        <div class="cs-col-text">Unequal and inconsistent participation.</div>
+        <div class="cs-objective">Explored inactivity and unequal contributions</div>
+      </div>
+    </div>
+
+    <figure class="cs-figure">
+      <img src="images/bunch/session-demo.webp" alt="Joining a session, the waiting room, and a private role assignment" loading="lazy" width="2000" height="1125">
+      <figcaption class="cs-caption">Joining the session, waiting for teammates, and receiving a private role.</figcaption>
+    </figure>
+
+    <div class="cs-block">
+      <h2 class="cs-headline">Evaluation</h2>
+
+      <h3 class="cs-subheading">What we observed</h3>
+      <div class="cs-body">
+        <p>Participants uploaded multiple meal photos, checked rankings, and became competitive with other groups.</p>
+        <p>However, technical issues interrupted the session before the competition could be completed. The accelerated schedule also made some tasks repetitive and limited our ability to evaluate natural nutrition-tracking behavior.</p>
+      </div>
+
+      <h3 class="cs-subheading">What participants told us</h3>
+      <div class="cs-body">
+        <p>We collected feedback from eight participants after the session.</p>
+      </div>
+
+      <div class="cs-themes">
+        <div class="cs-theme">
+          <h4>Feature overload</h4>
+          <div>
+            <p>Participants noticed improvements from the first prototype but still found some features difficult to locate. Combining chats and meal feeds within a single tab created confusion.</p>
+            <blockquote class="cs-quote">
+              <p>Easy-ish, but a lot of features felt kind of distracting and hard to find.</p>
+              <cite>Participant</cite>
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="cs-theme">
+          <h4>Existing relationships</h4>
+          <div>
+            <p>Participants expressed greater interest in using Bunch with friends than with strangers.</p>
+            <blockquote class="cs-quote">
+              <p>I think I am more persuaded to use the app when my friends are on there but if it's strangers, I would feel less compelled.</p>
+              <cite>Participant</cite>
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="cs-theme">
+          <h4>Unclear objectives</h4>
+          <div>
+            <p>Some participants struggled to understand or remember their assigned roles.</p>
+            <blockquote class="cs-quote">
+              <p>Not sure which scenario I was in.</p>
+              <cite>Participant</cite>
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="cs-theme">
+          <h4>Pressure and moderation</h4>
+          <div>
+            <p>Some participants expressed embarrassment about sharing their eating habits. One participant relied on preset meals because they were concerned about being flagged.</p>
+            <blockquote class="cs-quote">
+              <p>Main reason why I wouldn't use Bunch is that I'm embarrassed of the things I do or do not eat.</p>
+              <cite>Participant</cite>
+            </blockquote>
+            <blockquote class="cs-quote">
+              <p>I tried only logging the premade meals to avoid being flagged.</p>
+              <cite>Participant</cite>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-columns cols-2">
+        <figure class="cs-figure">
+          <img src="images/bunch/feedback-interface.webp" alt="Survey chart: how Bunch felt in terms of interface and experience, 8 responses" width="1400" height="589" loading="lazy">
+          <figcaption class="cs-caption">How Bunch felt in terms of interface and experience (8 responses).</figcaption>
+        </figure>
+        <figure class="cs-figure">
+          <img src="images/bunch/feedback-features.webp" alt="Survey chart: features that would make participants avid users, 8 responses" width="1400" height="664" loading="lazy">
+          <figcaption class="cs-caption">Features that would make participants avid users (8 responses).</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFLECTION -->
+  <section class="cs-section" id="reflection">
+    <h2 class="cs-headline">Reflection</h2>
+    <div class="cs-body">
+      <p>Our evaluation revealed a difference between motivating people to compete and motivating them to maintain meaningful nutrition goals.</p>
+      <p>Participants showed interest in rankings and competitive progression, but the short competition periods did not necessarily encourage them to care about their individual nutrition goals. This raises questions about whether Bunch's incentives reward the intended behavior or simply encourage activity within the app.</p>
+      <p>Competition also changes the relationship between teammates. Once individual progress affects a shared outcome, teammates become interdependent, and inactivity can become a source of frustration. Some users may free-ride on the group's progress, while others feel responsible for carrying their group or pressured to contribute when they do not want to.</p>
+      <p>Trust introduces another challenge. One participant relied on preset meals to avoid being flagged, suggesting that moderation intended to improve competitive fairness may unintentionally discourage authentic meal sharing. This connects to the tension between authenticity and self-presentation discussed by Kim et al. (2024). If users believe their meals are being judged, they may become more selective about what they share.</p>
+      <p>Our findings also suggest that existing friendships are important to the experience. Markus's critical mass theory (1987) explains how the value of interactive systems depends on participation from others. Bunch faces a similar challenge: if friends stop participating, the experience becomes less rewarding for the remaining members.</p>
+      <p>Starting with established friend groups may help address this problem, but our classroom evaluation did not test real groups over an extended period. Long-term retention therefore remains an open question.</p>
+    </div>
+
+    <div class="cs-block">
+      <h2 class="cs-headline">Moving forward</h2>
+      <div class="cs-body">
+        <p>Based on our final evaluation, we would prioritize a simpler experience centered around existing friendships and honest participation.</p>
+        <p>Rather than introducing more competitive mechanics, we would focus on making the core experience of logging meals, seeing friends' progress, and contributing to a shared goal easier to understand. Our next steps would include:</p>
+      </div>
+      <ul class="cs-bullets">
+        <li>Separating chat and meal-sharing interfaces.</li>
+        <li>Improving leaderboard visibility and navigation.</li>
+        <li>Making competitive objectives clearer.</li>
+        <li>Reducing pressure to share idealized meals.</li>
+        <li>Improving multiplayer reliability.</li>
+        <li>Testing the experience with established friend groups over several weeks.</li>
+      </ul>
+      <div class="cs-body">
+        <p>For future prototyping sessions, we would also introduce varied daily scenarios rather than repeating the same tasks through accelerated two-minute days.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="cs-section" id="team">
+    <h2 class="cs-headline">Team</h2>
+    <p class="cs-team-meta">UC San Diego<br>COGS 123, Social Computing<br>Group 15<br>Fall 2026</p>
+
+    <div class="cs-columns cols-4">
+      <div>
+        <div class="cs-col-heading">Gavin Nguyen</div>
+        <div class="cs-col-text">Designer, Developer</div>
+      </div>
+      <div>
+        <div class="cs-col-heading">Joshua Narciso</div>
+        <div class="cs-col-text">Designer, Developer</div>
+      </div>
+      <div>
+        <div class="cs-col-heading">Sam Lee</div>
+        <div class="cs-col-text">Researcher, Communications Lead</div>
+      </div>
+      <div>
+        <div class="cs-col-heading">Ethan Bautista</div>
+        <div class="cs-col-text">Researcher, Project Manager</div>
+      </div>
+    </div>
+
+    <h3 class="cs-subheading">Project resources</h3>
+    <ul class="cs-plain-list">
+      <li><a href="#" data-link="finalPrototype" target="_blank" rel="noopener">Final prototype, player view &nearr;</a></li>
+      <li><a href="#" data-link="facilitatorPrototype" target="_blank" rel="noopener">Final prototype, facilitator view &nearr;</a></li>
+      <li><a href="#" data-link="firstPrototype" target="_blank" rel="noopener">First prototype &nearr;</a></li>
+      <li><a href="#" data-link="finalPresentation" target="_blank" rel="noopener">Final presentation &nearr;</a></li>
+      <li><a href="#" data-link="recordedPresentation" target="_blank" rel="noopener">Recorded presentation &nearr;</a></li>
+    </ul>
+
+    <h3 class="cs-subheading">References</h3>
+    <ul class="cs-refs">
+      <li>Kim et al. (2024). Sharing, Not Showing Off.<br><a href="https://doi.org/10.1145/3686909" target="_blank" rel="noopener">doi.org/10.1145/3686909</a></li>
+      <li>Chung et al. (2017). When Personal Tracking Becomes Social.<br><a href="https://doi.org/10.1145/3025453.3025747" target="_blank" rel="noopener">doi.org/10.1145/3025453.3025747</a></li>
+      <li>Lukoff et al. (2018). TableChat.<br><a href="https://doi.org/10.1145/3274383" target="_blank" rel="noopener">doi.org/10.1145/3274383</a></li>
+      <li>Markus (1987). Toward a Critical Mass Theory of Interactive Media.<br><a href="https://doi.org/10.1177/009365087014005003" target="_blank" rel="noopener">doi.org/10.1177/009365087014005003</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-name">Bunch</div>
+  <div class="footer-meta">
+    <span>UC San Diego</span>
+    <span>COGS 123, Social Computing</span>
+    <span>Group 15, Fall 2026</span>
+  </div>
+</footer>
+
+<script>
+  // Project links. Paste each URL between the quotes; every matching link on the page updates.
+  // A link whose URL is empty is hidden until you add one.
+  var LINKS = {
+    finalPrototype: 'https://bunch-production.up.railway.app/',
+    facilitatorPrototype: 'https://bunch-production.up.railway.app/facilitator?s=BUNCH',
+    firstPrototype: '',
+    finalPresentation: 'https://docs.google.com/presentation/d/12wCxptmheTpFK6gocB5hCbJ0ydVZE_0M9XCiXcQJPKo/edit?usp=sharing',
+    recordedPresentation: 'https://drive.google.com/file/d/1lsCs6T9tBfVPppr7DndvoyQW7MJNCIxQ/view?usp=sharing'
+  };
+
+  (function () {
+    document.querySelectorAll('[data-link]').forEach(function (a) {
+      var url = LINKS[a.getAttribute('data-link')];
+      if (url) {
+        a.href = url;
+      } else {
+        (a.closest('li') || a).hidden = true;
+      }
+    });
+
+    var links = {};
+    document.querySelectorAll('#sectionNav a').forEach(function (a) {
+      links[a.hash.slice(1)] = a;
+    });
+    var current = null;
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var link = links[entry.target.id];
+        if (!entry.isIntersecting || !link) return;
+        if (current) current.removeAttribute('aria-current');
+        link.setAttribute('aria-current', 'location');
+        current = link;
+      });
+    }, { rootMargin: '-20% 0px -65% 0px' });
+
+    document.querySelectorAll('.cs-section[id]').forEach(function (s) { io.observe(s); });
+  })();
+
+  // Smooth scrolling. Every wheel and trackpad movement goes through the same
+  // easing, so the two never fight. Anchor links use it too. Touch screens and
+  // reduced-motion settings keep the browser's native scrolling.
+  (function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (matchMedia('(hover: none)').matches) return;
+
+    var SMOOTHNESS = 0.11; // share of the remaining distance covered per 60fps frame; lower is smoother
+    var root = document.documentElement;
+    root.style.scrollBehavior = 'auto'; // the script handles smoothing; CSS smoothing would double it
+
+    var target = window.scrollY;
+    var current = window.scrollY;
+    var lastSet = window.scrollY;
+    var lastTime = 0;
+    var frame = null;
+
+    function maxScroll() {
+      return root.scrollHeight - window.innerHeight;
+    }
+
+    function clamp(y) {
+      return Math.max(0, Math.min(maxScroll(), y));
+    }
+
+    function step(now) {
+      // Scale the easing by elapsed time so 60Hz and 120Hz screens feel the same.
+      var dt = lastTime ? Math.min(now - lastTime, 64) : 16.7;
+      lastTime = now;
+      var k = 1 - Math.pow(1 - SMOOTHNESS, dt / 16.7);
+      current += (target - current) * k;
+
+      if (Math.abs(target - current) < 0.5) {
+        current = target;
+        frame = null;
+        lastTime = 0;
+      } else {
+        frame = requestAnimationFrame(step);
+      }
+      // Keep sub-pixel positions; rounding makes the end of a scroll step 0, 1, 0, 1.
+      lastSet = current;
+      window.scrollTo(0, current);
+    }
+
+    function start() {
+      if (!frame) frame = requestAnimationFrame(step);
+    }
+
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey) return; // pinch-zoom
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // sideways gestures
+      e.preventDefault();
+      var delta = e.deltaY;
+      if (e.deltaMode === 1) delta *= 40; // lines
+      if (e.deltaMode === 2) delta *= window.innerHeight; // pages
+      if (!frame) target = current = window.scrollY;
+      target = clamp(target + delta);
+      start();
+    }, { passive: false });
+
+    // Keyboard, scrollbar dragging, or find-in-page: follow along and stop easing.
+    window.addEventListener('scroll', function () {
+      if (Math.abs(window.scrollY - lastSet) > 2) {
+        if (frame) cancelAnimationFrame(frame);
+        frame = null;
+        lastTime = 0;
+        target = current = lastSet = window.scrollY;
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', function () {
+      target = clamp(target);
+    });
+
+    // Sidebar and other in-page links glide with the same easing.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a || a.getAttribute('href') === '#') return;
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (!el) return;
+      e.preventDefault();
+      if (!frame) target = current = window.scrollY;
+      target = clamp(el.getBoundingClientRect().top + window.scrollY - 40);
+      history.replaceState(null, '', a.getAttribute('href'));
+      start();
+    });
+  })();
+</script>
+
+</body>
+</html>
